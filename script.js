@@ -56,16 +56,27 @@ toggle.addEventListener('click', () => {
 /* ── Mobile menu ── */
 const hamburger = document.getElementById('hamburger');
 const navLinks = document.getElementById('navLinks');
-hamburger.addEventListener('click', () => {
+
+function closeMenu() {
+  hamburger.classList.remove('open');
+  navLinks.classList.remove('open');
+}
+
+hamburger.addEventListener('click', (e) => {
+  e.stopPropagation();
   hamburger.classList.toggle('open');
   navLinks.classList.toggle('open');
 });
+
 navLinks.querySelectorAll('a').forEach(a =>
-  a.addEventListener('click', () => {
-    hamburger.classList.remove('open');
-    navLinks.classList.remove('open');
-  })
+  a.addEventListener('click', closeMenu)
 );
+
+document.addEventListener('click', (e) => {
+  if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) {
+    closeMenu();
+  }
+});
 
 /* ── Navbar shadow on scroll ── */
 const navbar = document.getElementById('navbar');
